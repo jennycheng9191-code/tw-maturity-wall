@@ -16,4 +16,8 @@ r = dict(maturity_date='2027-12-02', issue_date='2020-12-02', outstanding_twd100
 assert M.schedule(r, '2026-12-31') == ([('2027-12-02', 28.0)], 'lag')          # 12/2 已還一半，官方餘額還沒更新
 assert M.schedule(r | {'outstanding_twd100m': '28'}, '2026-12-31') == ([('2027-12-02', 28.0)], '')
 assert M.schedule(r | {'maturity_date': ''}, '2026-12-31') == ([], 'perpetual')
+import build_maturity as B
+x = lambda c, n, d: dict(issuer_code=c, issuer=n, issue_date=d)
+assert B.merge_names([x('2836', '高雄銀', '2026-04-27'), x('2836', '高銀', '2019-12-20'), x('2327', '國巨*', '2026-11-03'), x('9963', '台電', '2026-01-01')]) == (
+    {'2836': '高雄銀', '2327': '國巨', '9963': '台電'}, {'國巨': ['國巨*'], '高雄銀': ['高銀']})
 print('OK')

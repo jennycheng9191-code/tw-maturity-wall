@@ -62,6 +62,7 @@ details summary{cursor:pointer;color:var(--text2)}li{margin:4px 0}
 <li>無到期日的債券不列入到期金額。提前贖回也不預估，所以次順位債的實際還款可能更早。</li>
 <li>官方餘額有時更新較慢。剛還掉一期、餘額還沒減少的券，以還本時程為準，清單會註明。</li>
 <li>不含私募債與可轉債。到期日遇假日不調整。</li>
+<li>同一發行人在官方資料裡有不同寫法時（例如高銀、高雄銀），依官方機構代碼合併，用最近一次發行的名稱；搜尋舊名也找得到。</li>
 <li>評等優先順序：債券本身、保證人、發行人。</li>
 <li>資料出處：金融監督管理委員會證券期貨局／證券櫃檯買賣中心「<a href="https://data.gov.tw/dataset/11402">公債</a>、<a href="https://data.gov.tw/dataset/11404">金融債</a>、<a href="https://data.gov.tw/dataset/11405">普通債</a>發行資料下載」、中央銀行「<a href="https://data.gov.tw/dataset/7235">國庫券標售概況表</a>」、財政部國庫署<a href="https://www.nta.gov.tw/multiplehtml/17">國庫券標售結果</a>，依<a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>使用。到期時程與加總為本站自行計算，非官方數字。</li>
 <li>本頁僅供參考，不是投資建議；正確資料以官方公布為準。</li></ul></details>
@@ -107,7 +108,7 @@ const mName=k=>`${k.slice(0,4)}/${+k.slice(5)}`;
 // 發行人篩選：不勾＝全部。名單只在種類或順位改變時重做，勾選時才不會跳位
 const who=()=>{const n=[...S.iss];return n.length?`　發行人：${n.slice(0,3).join('、')}${n.length>3?` 等 ${n.length} 家`:''}`:''};
 let optKey='',opts=[];
-function find(){const k=$('q').value.trim().toLowerCase();let hit=0;for(const o of opts)hit+=!(o.row.hidden=!o.n.toLowerCase().includes(k));$('none').hidden=hit>0}
+function find(){const k=$('q').value.trim().toLowerCase();let hit=0;for(const o of opts)hit+=!(o.row.hidden=![o.n,...(D.alias[o.n]||[])].some(x=>x.toLowerCase().includes(k)));$('none').hidden=hit>0}
 function issuers(){$('flt').querySelector('summary').textContent=who().trim()||'發行人：全部';$('all').disabled=!S.iss.size;
   const key=[...S.kinds].sort()+'|'+S.sub;if(key!==optKey){optKey=key;const m=new Map([...S.iss].map(n=>[n,0])),add=(n,a)=>m.set(n,(m.get(n)||0)+a);
     for(const p of D.pays)if(base(p[2]))add(D.bonds[p[2]][2],p[1]);for(const p of D.issues)if(base(p[2]))add(D.bonds[p[2]][2],0);for(const[k,s,,n]of D.perp)if(S.kinds.has(k)&&(!S.sub||s))add(n,0);
