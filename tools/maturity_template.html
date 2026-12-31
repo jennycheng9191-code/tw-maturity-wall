@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>台債到期牆</title>
-<meta name="description" content="台灣債券未來各年各月的到期金額，分期還本已拆開；含公債、公司債、金融債、地方債，每日更新。">
+<meta name="description" content="台灣債券未來各年各月的到期金額，分期還本已拆開；含公債、公司債、金融債、地方債、國庫券，每日更新。">
 <script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{color-scheme:dark;--bg:#0E1116;--card:#171B22;--line:#2A303A;--grid:#262C36;--text:#E8EAED;--text2:#A3ACB8;--hover:#1F2530;
---k0:#338ced;--k1:#e76624;--k2:#00a888;--k3:#d28e05;--accent:#338ced}
+--k0:#338ced;--k1:#e76624;--k2:#00a888;--k3:#d28e05;--k4:#a77bea;--accent:#338ced}
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#F5F6F8;--card:#fff;--line:#DDE1E7;--grid:#E9ECF0;--text:#191919;--text2:#5B6470;--hover:#F0F3F7;
---k0:#257de0;--k1:#f47230;--k2:#00b894;--k3:#f2a600;--accent:#257de0}}
+--k0:#257de0;--k1:#f47230;--k2:#00b894;--k3:#f2a600;--k4:#8655d6;--accent:#257de0}}
 :root[data-theme=light]{color-scheme:light;--bg:#F5F6F8;--card:#fff;--line:#DDE1E7;--grid:#E9ECF0;--text:#191919;--text2:#5B6470;--hover:#F0F3F7;
---k0:#257de0;--k1:#f47230;--k2:#00b894;--k3:#f2a600;--accent:#257de0}
+--k0:#257de0;--k1:#f47230;--k2:#00b894;--k3:#f2a600;--k4:#8655d6;--accent:#257de0}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
 main{max-width:1080px;margin:0 auto;padding:24px 16px 64px}h1{font-size:24px;margin:0}h2{font-size:17px;margin:0 0 4px}
 .sub{color:var(--text2);font-size:13px}.warn{border:1px solid var(--k3);border-radius:8px;padding:8px 12px;margin:12px 0}
@@ -50,14 +50,15 @@ a{color:var(--accent)}.top{display:flex;justify-content:space-between;align-item
 <section class="card"><h2>未來 12 個月，誰要還最多</h2><div class="sub">到期多的發行人，比較可能發新債來還舊債。不含中央政府</div><div class="scroll" id="top"></div></section>
 <section class="card"><h2>每月發行金額</h2><div class="sub" id="isssub"></div><div id="issue"></div><details><summary>看表格</summary><div class="scroll" id="isstab"></div></details></section>
 <details class="card"><summary>算法與注意事項</summary><ul>
-<li>金額單位：億元，只算新臺幣。資料來源：櫃買中心 OpenAPI 債券發行資料。</li>
+<li>金額單位：億元，只算新臺幣。債券資料來自櫃買中心 OpenAPI，國庫券來自財政部國庫署。</li>
+<li>國庫券預設不計入，點上方「國庫券」才會顯示並加總。它在一年內到期、常到期再發，和公債合計會讓發行量看起來偏高。利率是得標貼現率。</li>
 <li>分期還本的債券，依還本方式拆到各年。例如「第九、十年各還本50%」會分兩年計算。</li>
 <li>還本方式只寫「依發行辦法」、看不出時程的，當作到期一次還本。</li>
 <li>無到期日的債券不列入到期金額。提前贖回也不預估，所以次順位債的實際還款可能更早。</li>
 <li>官方餘額有時更新較慢。剛還掉一期、餘額還沒減少的券，以還本時程為準，清單會註明。</li>
 <li>不含私募債與可轉債。到期日遇假日不調整。</li>
 <li>評等優先順序：債券本身、保證人、發行人。</li>
-<li>資料出處：金融監督管理委員會證券期貨局／證券櫃檯買賣中心「<a href="https://data.gov.tw/dataset/11402">公債</a>、<a href="https://data.gov.tw/dataset/11404">金融債</a>、<a href="https://data.gov.tw/dataset/11405">普通債</a>發行資料下載」，依<a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>使用。到期時程與加總為本站自行計算，非官方數字。</li>
+<li>資料出處：金融監督管理委員會證券期貨局／證券櫃檯買賣中心「<a href="https://data.gov.tw/dataset/11402">公債</a>、<a href="https://data.gov.tw/dataset/11404">金融債</a>、<a href="https://data.gov.tw/dataset/11405">普通債</a>發行資料下載」、財政部國庫署「<a href="https://data.gov.tw/dataset/41148">國庫券發行明細表</a>」、中央銀行「<a href="https://data.gov.tw/dataset/7235">國庫券標售概況表</a>」，依<a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>使用。到期時程與加總為本站自行計算，非官方數字。</li>
 <li>本頁僅供參考，不是投資建議；正確資料以官方公布為準。</li></ul></details>
 </main><div id="tip" role="status"></div>
 <script>
@@ -67,7 +68,7 @@ const el=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a)k===
 const sv=(t,a={},s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;return e};
 const f0=x=>Math.round(x).toLocaleString('en-US'),f2=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const cell=x=>Math.abs(x)<.005?'–':f2(x);
-const S={kinds:new Set(D.kinds.map((_,i)=>i)),sub:0,view:'y',sel:null};
+const S={kinds:new Set(D.kinds.map((_,i)=>i).filter(i=>D.kinds[i]!=='國庫券')),sub:0,view:'y',sel:null};
 const ok=i=>{const b=D.bonds[i];return S.kinds.has(b[3])&&(!S.sub||b[4]===1)};
 const addM=(ym,n)=>{let[y,m]=ym.split('-').map(Number);m+=n-1;return `${y+Math.floor(m/12)}-${String(m%12+1).padStart(2,'0')}`};
 const Y0=D.asof.slice(0,4),M0=D.asof.slice(0,7),limit=addM(M0,12)+D.asof.slice(7);
@@ -113,14 +114,14 @@ function draw(){
   $('wallsub').textContent='單位：億元。點長條或表格列，下方會列出那段期間的債券。'+(after?`${+keys.at(-1)+1} 年以後另有 ${f0(after)} 億。`:'');
   chart($('wall'),wall,{label:S.view==='y'?k=>k:k=>+k.slice(5)===1||k===keys[0]?`${k.slice(2,4)}/${+k.slice(5)}`:`${+k.slice(5)}月`,full,pick,sel:S.sel});matrix($('walltab'),wall,S.view==='y'?'年度':'月份',full,pick);
   const L=P.filter(p=>kf(p[0])===S.sel);
-  $('detail').replaceChildren(el('h2',{},`${full(S.sel)}${S.view==='y'?'':' '}到期明細`),el('div',{class:'sub'},`${L.length} 筆，共 ${f2(sum(L.map(p=>p[1])))} 億元`),el('div',{class:'scroll list',tabindex:0},el('table',{},el('thead',{},el('tr',{},...['還本日','種類','代號','名稱','發行人'].map(h=>el('th',{class:'l'},h)),el('th',{},'金額 億'),el('th',{},'票面 %'),el('th',{class:'l'},'評等'),el('th',{class:'l'},'註記'))),
-    el('tbody',{},...L.map(([d,a,i,j,n,fl])=>{const b=D.bonds[i],note=[b[4]?'次順位':'',n>1?`分期 ${j}/${n}`:'',fl==='lag'?'官方餘額未更新':fl==='scaled'?'依官方餘額調整':fl==='unparsed'?'還本方式看不懂，暫列到期日':''].filter(Boolean).join('、');return el('tr',{},...[d,D.kinds[b[3]],b[0],b[1],b[2]].map(x=>el('td',{class:'l'},x)),el('td',{},f2(a)),el('td',{},b[5]===''?'–':(+b[5]).toFixed(3)),el('td',{class:'l'},b[6]||'–'),el('td',{class:'l'},note))})))));
+  $('detail').replaceChildren(el('h2',{},`${full(S.sel)}${S.view==='y'?'':' '}到期明細`),el('div',{class:'sub'},`${L.length} 筆，共 ${f2(sum(L.map(p=>p[1])))} 億元`),el('div',{class:'scroll list',tabindex:0},el('table',{},el('thead',{},el('tr',{},...['還本日','種類','代號','名稱','發行人'].map(h=>el('th',{class:'l'},h)),el('th',{},'金額 億'),el('th',{},'利率 %'),el('th',{class:'l'},'評等'),el('th',{class:'l'},'註記'))),
+    el('tbody',{},...L.map(([d,a,i,j,n,fl])=>{const b=D.bonds[i],note=[b[4]?'次順位':'',n>1?`分期 ${j}/${n}`:'',fl==='bill'?'利率為貼現率':fl==='lag'?'官方餘額未更新':fl==='scaled'?'依官方餘額調整':fl==='unparsed'?'還本方式看不懂，暫列到期日':''].filter(Boolean).join('、');return el('tr',{},...[d,D.kinds[b[3]],b[0],b[1],b[2]].map(x=>el('td',{class:'l'},x)),el('td',{},f2(a)),el('td',{},b[5]===''?'–':(+b[5]).toFixed(3)),el('td',{class:'l'},b[6]||'–'),el('td',{class:'l'},note))})))));
   const by=new Map();for(const p of yr){const b=D.bonds[p[2]],o=by.get(b[2])||{a:0,n:new Set(),next:p[0],k:new Set()};o.a+=p[1];o.n.add(p[2]);o.k.add(D.kinds[b[3]]);by.set(b[2],o)}
   $('top').replaceChildren(el('table',{},el('thead',{},el('tr',{},el('th',{class:'l'},'名次'),el('th',{class:'l'},'發行人'),el('th',{class:'l'},'種類'),el('th',{},'到期 億'),el('th',{},'占比 %'),el('th',{},'檔數'),el('th',{class:'l'},'最近一筆'))),el('tbody',{},...[...by].filter(([n])=>n!=='中央政府').sort((a,b)=>b[1].a-a[1].a).slice(0,15).map(([n,o],i)=>el('tr',{},el('td',{class:'l'},String(i+1)),el('td',{class:'l'},n),el('td',{class:'l'},[...o.k].join('、')),el('td',{},f2(o.a)),el('td',{},(o.a/t12*100).toFixed(1)),el('td',{},String(o.n.size)),el('td',{class:'l'},o.next))))));
   const im=[];for(let k=D.issues[0][0].slice(0,7),e=D.issues.at(-1)[0].slice(0,7);k<=e;k=addM(k,1))im.push(k);const iss=group(D.issues,im,d=>d.slice(0,7)),ff=k=>mName(k)+(k>M0?'（已公告）':'');
   $('isssub').textContent=`單位：億元，依發行日。${mName(im[0])} 起；${im.at(-1)>M0?mName(im.at(-1))+' 只含目前已公告的。':''}`;
   chart($('issue'),iss,{label:k=>+k.slice(5)===1?`${k.slice(2,4)}/1`:`${+k.slice(5)}月`,full:ff});matrix($('isstab'),iss,'月份',ff)}
-$('asof').textContent=`資料日期 ${D.asof}　來源：證券櫃檯買賣中心 OpenAPI`;
+$('asof').textContent=`資料日期 ${D.asof}　來源：證券櫃檯買賣中心、財政部國庫署`;
 const age=Math.floor((Date.now()-new Date(D.asof+'T00:00:00+08:00'))/864e5);if(age>4)$('stale').append(el('div',{class:'warn'},`⚠ 這一頁的資料已經 ${age} 天沒更新。`));
 // 深淺色：沒選過就跟系統，選過就記在這台裝置
 const sys=matchMedia('(prefers-color-scheme:light)'),mode=()=>document.documentElement.dataset.theme||(sys.matches?'light':'dark');

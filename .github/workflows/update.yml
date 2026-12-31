@@ -29,12 +29,17 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: 離線測試
-        run: python3 tools/test_maturity.py
+        run: python3 tools/test_maturity.py && python3 tools/test_tbills.py
 
       # 失敗的來源沿用前值，網站照常發布，最後才標記失敗讓 GitHub 寄信。
       - name: 抓官方資料
         id: snap
         run: python3 tools/snapshot_openapi.py
+        continue-on-error: true
+
+      - name: 抓國庫券
+        id: bills
+        run: python3 tools/snapshot_tbills.py
         continue-on-error: true
 
       - name: 重做網頁
@@ -62,7 +67,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: 回報抓取失敗
-        if: steps.snap.outcome == 'failure'
+        if: steps.snap.outcome == 'failure' || steps.bills.outcome == 'failure'
         run: |
-          echo "有來源抓取失敗，網站沿用前值，看「抓官方資料」步驟"
+          echo "有來源抓取失敗，網站沿用前值，看「抓官方資料」「抓國庫券」步驟"
           exit 1

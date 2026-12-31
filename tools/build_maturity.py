@@ -5,9 +5,10 @@
 """
 import collections, csv, json, os, re
 import maturity as M
+import snapshot_tbills as T
 
 ISSUE_FROM = '2025-01'   # 更早的發行會少算：官方名單只有還沒到期的券
-KINDS = ['公債', '公司債', '金融債', '地方債']
+KINDS = ['公債', '公司債', '金融債', '地方債', '國庫券']
 
 def short(note): return re.sub(r'\s+', ' ', M.html.unescape(M.html.unescape(note))).strip()
 
@@ -26,6 +27,12 @@ def build():
         if flag == 'perpetual': perp[(KINDS.index(k), sub)] += float(r['outstanding_twd100m'] or 0); continue
         whole = len(M.months_and_shares(r['repayment_note']) or [1]) if r['repayment_code'] == '2' else 1
         for j, (d, a) in enumerate(p): pays.append([d, round(a, 4), i, whole - len(p) + j + 1, whole, flag])
+    # 國庫券：貼現發行、到期一次還本，利率欄放得標貼現率
+    for b in T.load():
+        i = len(bonds); a = float(b['issue_twd100m'])
+        bonds.append([b['bill_id'], f"國庫券{b['days']}天", '中央政府', 4, 0, b['discount_pct'], '', b['issue_date'], b['maturity_date'], '%.3g' % (int(b['days']) / 365)])
+        if b['issue_date'][:7] >= ISSUE_FROM: issues.append([b['issue_date'], a, i])
+        if b['maturity_date'] > asof: pays.append([b['maturity_date'], a, i, 1, 1, 'bill'])
     pays.sort(key=lambda x: (x[0], bonds[x[2]][0])); issues.sort(key=lambda x: (x[0], bonds[x[2]][0]))
     return dict(asof=asof, kinds=KINDS, bonds=bonds, pays=pays, issues=issues, perp=[[k, s, round(a, 2)] for (k, s), a in sorted(perp.items())]), flags
 
