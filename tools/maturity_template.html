@@ -50,7 +50,7 @@ a{color:var(--accent)}.top{display:flex;justify-content:space-between;align-item
 <section class="card"><h2>未來 12 個月，誰要還最多</h2><div class="sub">到期多的發行人，比較可能發新債來還舊債。不含中央政府</div><div class="scroll" id="top"></div></section>
 <section class="card"><h2>每月發行金額</h2><div class="sub" id="isssub"></div><div id="issue"></div><details><summary>看表格</summary><div class="scroll" id="isstab"></div></details></section>
 <details class="card"><summary>算法與注意事項</summary><ul>
-<li>金額單位：億元，只算新臺幣。債券資料來自櫃買中心 OpenAPI，國庫券來自財政部國庫署。</li>
+<li>金額單位：億元，只算新臺幣。債券資料來自櫃買中心 OpenAPI，國庫券來自中央銀行與財政部國庫署。</li>
 <li>國庫券預設不計入，點上方「國庫券」才會顯示並加總。它在一年內到期、常到期再發，和公債合計會讓發行量看起來偏高。利率是得標貼現率。</li>
 <li>分期還本的債券，依還本方式拆到各年。例如「第九、十年各還本50%」會分兩年計算。</li>
 <li>還本方式只寫「依發行辦法」、看不出時程的，當作到期一次還本。</li>
@@ -58,7 +58,7 @@ a{color:var(--accent)}.top{display:flex;justify-content:space-between;align-item
 <li>官方餘額有時更新較慢。剛還掉一期、餘額還沒減少的券，以還本時程為準，清單會註明。</li>
 <li>不含私募債與可轉債。到期日遇假日不調整。</li>
 <li>評等優先順序：債券本身、保證人、發行人。</li>
-<li>資料出處：金融監督管理委員會證券期貨局／證券櫃檯買賣中心「<a href="https://data.gov.tw/dataset/11402">公債</a>、<a href="https://data.gov.tw/dataset/11404">金融債</a>、<a href="https://data.gov.tw/dataset/11405">普通債</a>發行資料下載」、財政部國庫署「<a href="https://data.gov.tw/dataset/41148">國庫券發行明細表</a>」、中央銀行「<a href="https://data.gov.tw/dataset/7235">國庫券標售概況表</a>」，依<a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>使用。到期時程與加總為本站自行計算，非官方數字。</li>
+<li>資料出處：金融監督管理委員會證券期貨局／證券櫃檯買賣中心「<a href="https://data.gov.tw/dataset/11402">公債</a>、<a href="https://data.gov.tw/dataset/11404">金融債</a>、<a href="https://data.gov.tw/dataset/11405">普通債</a>發行資料下載」、中央銀行「<a href="https://data.gov.tw/dataset/7235">國庫券標售概況表</a>」、財政部國庫署<a href="https://www.nta.gov.tw/multiplehtml/17">國庫券標售結果</a>，依<a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>使用。到期時程與加總為本站自行計算，非官方數字。</li>
 <li>本頁僅供參考，不是投資建議；正確資料以官方公布為準。</li></ul></details>
 </main><div id="tip" role="status"></div>
 <script>
@@ -121,7 +121,7 @@ function draw(){
   const im=[];for(let k=D.issues[0][0].slice(0,7),e=D.issues.at(-1)[0].slice(0,7);k<=e;k=addM(k,1))im.push(k);const iss=group(D.issues,im,d=>d.slice(0,7)),ff=k=>mName(k)+(k>M0?'（已公告）':'');
   $('isssub').textContent=`單位：億元，依發行日。${mName(im[0])} 起；${im.at(-1)>M0?mName(im.at(-1))+' 只含目前已公告的。':''}`;
   chart($('issue'),iss,{label:k=>+k.slice(5)===1?`${k.slice(2,4)}/1`:`${+k.slice(5)}月`,full:ff});matrix($('isstab'),iss,'月份',ff)}
-$('asof').textContent=`資料日期 ${D.asof}　來源：證券櫃檯買賣中心、財政部國庫署`;
+$('asof').textContent=`資料日期 ${D.asof}　來源：櫃買中心、中央銀行、財政部國庫署`;
 const age=Math.floor((Date.now()-new Date(D.asof+'T00:00:00+08:00'))/864e5);if(age>4)$('stale').append(el('div',{class:'warn'},`⚠ 這一頁的資料已經 ${age} 天沒更新。`));
 // 深淺色：沒選過就跟系統，選過就記在這台裝置
 const sys=matchMedia('(prefers-color-scheme:light)'),mode=()=>document.documentElement.dataset.theme||(sys.matches?'light':'dark');
