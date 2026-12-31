@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>台債到期牆</title>
 <meta name="description" content="台灣債券未來各年各月的到期金額，分期還本已拆開；含公債、公司債、金融債、地方債，每日更新。">
+<script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{color-scheme:dark;--bg:#0E1116;--card:#171B22;--line:#2A303A;--grid:#262C36;--text:#E8EAED;--text2:#A3ACB8;--hover:#1F2530;
 --k0:#338ced;--k1:#e76624;--k2:#00a888;--k3:#d28e05;--accent:#338ced}
@@ -29,12 +30,12 @@ th.l,td.l{text-align:left}tr.pick{cursor:pointer}tr.pick:hover{background:var(--
 .list{max-height:460px;overflow:auto}.list th{position:sticky;top:0;background:var(--card)}
 #tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;box-shadow:0 6px 20px #0006;display:none;z-index:9}
 #tip div{display:flex;gap:8px;align-items:center}#tip b{margin-left:auto;padding-left:14px}#tip i{width:12px;height:3px;border-radius:2px}
-a{color:var(--accent)}details summary{cursor:pointer;color:var(--text2)}li{margin:4px 0}
+a{color:var(--accent)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}#theme{flex:none}details summary{cursor:pointer;color:var(--text2)}li{margin:4px 0}
 @media(max-width:720px){.tiles{grid-template-columns:1fr 1fr}.tiles b{font-size:21px}}
 </style>
 </head>
 <body><main>
-<h1>台債到期牆</h1>
+<div class="top"><h1>台債到期牆</h1><button type="button" id="theme"></button></div>
 <div class="sub" id="asof"></div><div id="stale"></div>
 <div class="bar">
   <div class="grp" id="kinds" role="group" aria-label="種類"></div>
@@ -4067,5 +4068,10 @@ function draw(){
   chart($('issue'),iss,{label:k=>+k.slice(5)===1?`${k.slice(2,4)}/1`:`${+k.slice(5)}月`,full:ff});matrix($('isstab'),iss,'月份',ff)}
 $('asof').textContent=`資料日期 ${D.asof}　來源：證券櫃檯買賣中心 OpenAPI`;
 const age=Math.floor((Date.now()-new Date(D.asof+'T00:00:00+08:00'))/864e5);if(age>4)$('stale').append(el('div',{class:'warn'},`⚠ 這一頁的資料已經 ${age} 天沒更新。`));
+// 深淺色：沒選過就跟系統，選過就記在這台裝置
+const sys=matchMedia('(prefers-color-scheme:light)'),mode=()=>document.documentElement.dataset.theme||(sys.matches?'light':'dark');
+const paint=()=>{$('theme').textContent=mode()==='dark'?'☀ 切換淺色':'☾ 切換深色'};
+$('theme').addEventListener('click',()=>{const t=mode()==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}paint()});
+sys.addEventListener('change',paint);paint();
 draw();let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;draw()}});
 </script></body></html>
