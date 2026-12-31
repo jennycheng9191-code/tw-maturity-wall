@@ -30,7 +30,7 @@ th.l,td.l{text-align:left}tr.pick{cursor:pointer}tr.pick:hover{background:var(--
 .list{max-height:460px;overflow:auto}.list th{position:sticky;top:0;background:var(--card)}
 #tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;box-shadow:0 6px 20px #0006;display:none;z-index:9}
 #tip div{display:flex;gap:8px;align-items:center}#tip b{margin-left:auto;padding-left:14px}#tip i{width:12px;height:3px;border-radius:2px}
-a{color:var(--accent)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}#theme{flex:none}#flt{margin:-8px 0 18px}#flt summary{display:inline-block;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px}#flt summary::after{content:' ▾'}#flt summary:hover{background:var(--hover)}
+a{color:var(--accent)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}#theme{flex:none}#flt{margin:-8px 0 18px}#flt summary{display:inline-block;color:var(--text);background:color-mix(in srgb,var(--accent) 18%,var(--card));border:2px solid var(--accent);border-radius:8px;padding:8px 16px;font-size:16px;font-weight:600}#flt summary::after{content:' ▾'}#flt summary:hover{background:color-mix(in srgb,var(--accent) 30%,var(--card))}#detail .head{align-items:center}
 .pop{border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px;max-width:420px}.pop input[type=search]{font:inherit;font-size:16px;flex:1;min-width:0;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .opts{max-height:260px;overflow:auto;margin-top:8px}.opts label{display:flex;gap:10px;align-items:center;padding:6px 4px;cursor:pointer;font-size:14px}.opts label:hover{background:var(--hover)}.opts b{margin-left:auto;font-weight:400;color:var(--text2);font-variant-numeric:tabular-nums}.opts input{width:18px;height:18px;margin:0;accent-color:var(--accent)}[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}
 details summary{cursor:pointer;color:var(--text2)}li{margin:4px 0}
@@ -44,7 +44,7 @@ details summary{cursor:pointer;color:var(--text2)}li{margin:4px 0}
   <div class="grp" id="kinds" role="group" aria-label="種類"></div>
   <div class="grp" id="subs" role="group" aria-label="順位"></div>
 </div>
-<details id="flt"><summary>發行人：全部</summary><div class="pop"><div class="grp"><input type="search" id="q" placeholder="搜尋發行人" aria-label="搜尋發行人"><button type="button" id="all">全部顯示</button></div>
+<details id="flt"><summary>🔍 篩選發行人：全部</summary><div class="pop"><div class="grp"><input type="search" id="q" placeholder="搜尋發行人" aria-label="搜尋發行人"><button type="button" id="all">全部顯示</button></div>
 <div class="sub" style="margin-top:8px">右邊是未來到期合計（億元），整頁會跟著篩選</div><div class="opts" id="opts"></div><div class="sub" id="none" hidden>沒有符合的發行人</div></div></details>
 <div class="tiles" id="tiles"></div>
 <section class="card">
@@ -4085,7 +4085,7 @@ const mName=k=>`${k.slice(0,4)}/${+k.slice(5)}`;
 const who=()=>{const n=[...S.iss];return n.length?`　發行人：${n.slice(0,3).join('、')}${n.length>3?` 等 ${n.length} 家`:''}`:''};
 let optKey='',opts=[];
 function find(){const k=$('q').value.trim().toLowerCase();let hit=0;for(const o of opts)hit+=!(o.row.hidden=![o.n,...(D.alias[o.n]||[])].some(x=>x.toLowerCase().includes(k)));$('none').hidden=hit>0}
-function issuers(){$('flt').querySelector('summary').textContent=who().trim()||'發行人：全部';$('all').disabled=!S.iss.size;
+function issuers(){$('flt').querySelector('summary').textContent='🔍 篩選'+(who().trim()||'發行人：全部');$('all').disabled=!S.iss.size;
   const key=[...S.kinds].sort()+'|'+S.sub;if(key!==optKey){optKey=key;const m=new Map([...S.iss].map(n=>[n,0])),add=(n,a)=>m.set(n,(m.get(n)||0)+a);
     for(const p of D.pays)if(base(p[2]))add(D.bonds[p[2]][2],p[1]);for(const p of D.issues)if(base(p[2]))add(D.bonds[p[2]][2],0);for(const[k,s,,n]of D.perp)if(S.kinds.has(k)&&(!S.sub||s))add(n,0);
     opts=[...m].sort((a,b)=>b[1]-a[1]).map(([n,a])=>{const c=el('input',{type:'checkbox'});c.addEventListener('change',()=>{c.checked?S.iss.add(n):S.iss.delete(n);draw()});return{n,c,row:el('label',{},c,el('span',{},n),el('b',{},cell(a)))}});
@@ -4108,7 +4108,7 @@ function draw(){
   $('wallsub').textContent='單位：億元。點長條或表格列，下方會列出那段期間的債券。'+(after?`${+keys.at(-1)+1} 年以後另有 ${f0(after)} 億。`:'')+who();
   chart($('wall'),wall,{label:S.view==='y'?k=>k:k=>+k.slice(5)===1||k===keys[0]?`${k.slice(2,4)}/${+k.slice(5)}`:`${+k.slice(5)}月`,full,pick,sel:S.sel});matrix($('walltab'),wall,S.view==='y'?'年度':'月份',full,pick);
   const L=P.filter(p=>kf(p[0])===S.sel);
-  $('detail').replaceChildren(el('h2',{},`${full(S.sel)}${S.view==='y'?'':' '}到期明細`),el('div',{class:'sub'},`${L.length} 筆，共 ${f2(sum(L.map(p=>p[1])))} 億元${who()}`),el('div',{class:'scroll list',tabindex:0},L.length?el('table',{},el('thead',{},el('tr',{},...['還本日','種類','代號','名稱','發行人'].map(h=>el('th',{class:'l'},h)),el('th',{},'金額 億'),el('th',{},'利率 %'),el('th',{class:'l'},'評等'),el('th',{class:'l'},'註記'))),
+  $('detail').replaceChildren(el('div',{class:'head'},el('div',{},el('h2',{},`${full(S.sel)}${S.view==='y'?'':' '}到期明細`),el('div',{class:'sub'},`${L.length} 筆，共 ${f2(sum(L.map(p=>p[1])))} 億元${who()}`)),el('button',{type:'button',id:'goflt',on:{click:()=>{$('flt').open=true;$('flt').scrollIntoView({block:'start'});$('q').focus({preventScroll:true})}}},'🔍 篩選發行人')),el('div',{class:'scroll list',tabindex:0},L.length?el('table',{},el('thead',{},el('tr',{},...['還本日','種類','代號','名稱','發行人'].map(h=>el('th',{class:'l'},h)),el('th',{},'金額 億'),el('th',{},'利率 %'),el('th',{class:'l'},'評等'),el('th',{class:'l'},'註記'))),
     el('tbody',{},...L.map(([d,a,i,j,n,fl])=>{const b=D.bonds[i],note=[b[4]?'次順位':'',n>1?`分期 ${j}/${n}`:'',fl==='bill'?'利率為貼現率':fl==='lag'?'官方餘額未更新':fl==='scaled'?'依官方餘額調整':fl==='unparsed'?'還本方式看不懂，暫列到期日':''].filter(Boolean).join('、');return el('tr',{},...[d,D.kinds[b[3]],b[0],b[1],b[2]].map(x=>el('td',{class:'l'},x)),el('td',{},f2(a)),el('td',{},b[5]===''?'–':(+b[5]).toFixed(3)),el('td',{class:'l'},b[6]||'–'),el('td',{class:'l'},note))}))):el('p',{class:'sub'},'這段期間沒有到期。')));
   const yr0=D.pays.filter(p=>base(p[2])&&p[0]<=limit),t0=sum(yr0.map(p=>p[1]));const by=new Map();for(const p of yr0){const b=D.bonds[p[2]],o=by.get(b[2])||{a:0,n:new Set(),next:p[0],k:new Set()};o.a+=p[1];o.n.add(p[2]);o.k.add(D.kinds[b[3]]);by.set(b[2],o)}
   $('top').replaceChildren(el('table',{},el('thead',{},el('tr',{},el('th',{class:'l'},'名次'),el('th',{class:'l'},'發行人'),el('th',{class:'l'},'種類'),el('th',{},'到期 億'),el('th',{},'占比 %'),el('th',{},'檔數'),el('th',{class:'l'},'最近一筆'))),el('tbody',{},...[...by].filter(([n])=>n!=='中央政府').sort((a,b)=>b[1].a-a[1].a).slice(0,15).map(([n,o],i)=>el('tr',{},el('td',{class:'l'},String(i+1)),el('td',{class:'l'},n),el('td',{class:'l'},[...o.k].join('、')),el('td',{},f2(o.a)),el('td',{},(o.a/t0*100).toFixed(1)),el('td',{},String(o.n.size)),el('td',{class:'l'},o.next))))));
