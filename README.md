@@ -10,6 +10,6 @@
 
 ## 資料出處
 
-金融監督管理委員會證券期貨局／證券櫃檯買賣中心「[公債](https://data.gov.tw/dataset/11402)、[金融債](https://data.gov.tw/dataset/11404)、[普通債](https://data.gov.tw/dataset/11405)發行資料下載」，依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)使用，經櫃買中心 OpenAPI 取得。國庫券用中央銀行「[國庫券標售概況表](https://data.gov.tw/dataset/7235)」，央行尚未更新的最新期別用財政部國庫署「國庫券標售結果」（依該署[資料開放宣告](https://www.nta.gov.tw/singlehtml/232)）。
+金融監督管理委員會證券期貨局／證券櫃檯買賣中心「[公債](https://data.gov.tw/dataset/11402)、[金融債](https://data.gov.tw/dataset/11404)、[普通債](https://data.gov.tw/dataset/11405)發行資料下載」，依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)使用，經櫃買中心 OpenAPI 取得。國庫券用中央銀行「[國庫券標售概況表](https://data.gov.tw/dataset/7235)」，約每月更新，最新幾期會晚出現（財115-7 於改版前取自財政部國庫署，央行更新後以央行為準）。
 
 到期時程與加總為自行計算，非官方數字。僅供參考，不是投資建議。

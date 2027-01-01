@@ -40,9 +40,7 @@ jobs:
       - name: 抓國庫券
         id: bills
         timeout-minutes: 5
-        run: |
-          sudo apt-get install -y -qq poppler-utils > /dev/null
-          python3 tools/snapshot_tbills.py
+        run: python3 tools/snapshot_tbills.py
         continue-on-error: true
 
       - name: 重做網頁
